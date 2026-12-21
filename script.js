@@ -56,3 +56,34 @@ form.addEventListener('submit', (event) => {
   formStatus.textContent = 'Your enquiry is complete in this preview. It has not been sent or stored.';
   form.reset();
 });
+
+const servicesMenu = document.querySelector('.services-menu');
+const servicesTrigger = document.querySelector('.services-trigger');
+if (servicesMenu && servicesTrigger) {
+  const desktopHover = window.matchMedia('(min-width: 760px) and (hover: hover)');
+  const setServicesOpen = (open) => servicesTrigger.setAttribute('aria-expanded', String(open));
+  servicesMenu.addEventListener('pointerenter', (event) => {
+    if (desktopHover.matches && event.pointerType === 'mouse') setServicesOpen(true);
+  });
+  servicesMenu.addEventListener('pointerleave', () => {
+    if (desktopHover.matches && !servicesMenu.contains(document.activeElement)) setServicesOpen(false);
+  });
+  servicesTrigger.addEventListener('click', () => {
+    const open = servicesTrigger.getAttribute('aria-expanded') === 'true';
+    setServicesOpen(desktopHover.matches ? true : !open);
+  });
+  servicesMenu.addEventListener('focusout', (event) => {
+    if (!servicesMenu.contains(event.relatedTarget)) setServicesOpen(false);
+  });
+  servicesMenu.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      setServicesOpen(false);
+      servicesTrigger.focus();
+    }
+  });
+  document.addEventListener('click', (event) => {
+    if (!servicesMenu.contains(event.target) || event.target.closest('.services-dropdown a')) setServicesOpen(false);
+  });
+  menuButton.addEventListener('click', () => setServicesOpen(false));
+  desktopHover.addEventListener('change', () => setServicesOpen(false));
+}
