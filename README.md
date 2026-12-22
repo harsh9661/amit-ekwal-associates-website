@@ -1,5 +1,29 @@
 # Amit Ekwal & Associates website
 
+## Enquiry backend
+
+Requires Node.js 22.13 or newer with the built-in SQLite module.
+
+Start the website and enquiry service from the project folder:
+
+~~~powershell
+node server.js
+~~~
+
+Open http://localhost:3000. Submissions are saved to `data/enquiries.sqlite`.
+To view saved enquiries on the server, run:
+
+~~~powershell
+node list-enquiries.js
+~~~
+
+Set `PORT` to change the listening port and `ENQUIRY_DB` to use a different database file.
+Keep the database on persistent storage and back it up according to the firm's retention policy. Database files are excluded from Git.
+
+GitHub Pages serves static files and cannot run this backend. For public enquiries, deploy the Node server and site together on a hosting service with persistent disk storage, then share that service's URL. Run the listing command on that server to view enquiries. The GitHub Pages URL alone cannot receive submissions.
+
+The backend currently saves enquiries to SQLite. It does not send email notifications or provide a browser-based admin dashboard.
+
 Responsive, dependency-free static website built from the supplied brief.
 
 ## Preview

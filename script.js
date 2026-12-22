@@ -45,7 +45,7 @@ document.querySelector('#year').textContent = new Date().getFullYear();
 
 const form = document.querySelector('#contact-form');
 const formStatus = document.querySelector('#form-status');
-form.addEventListener('submit', (event) => {
+form.addEventListener('submit', async (event) => {
   event.preventDefault();
   formStatus.classList.remove('error');
   if (!form.reportValidity()) {
@@ -53,8 +53,24 @@ form.addEventListener('submit', (event) => {
     formStatus.classList.add('error');
     return;
   }
-  formStatus.textContent = 'Your enquiry is complete in this preview. It has not been sent or stored.';
-  form.reset();
+  const submit = form.querySelector('button[type="submit"]');
+  submit.disabled = true;
+  formStatus.textContent = 'Sending your enquiry?';
+  try {
+    const response = await fetch('api/enquiries', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(Object.fromEntries(new FormData(form)))
+    });
+    if (!response.ok) throw new Error('Unable to send');
+    formStatus.textContent = 'Thank you. Your enquiry has been received.';
+    form.reset();
+  } catch {
+    formStatus.textContent = 'Your enquiry could not be sent. Please contact us using the email or phone number shown.';
+    formStatus.classList.add('error');
+  } finally {
+    submit.disabled = false;
+  }
 });
 
 const servicesMenu = document.querySelector('.services-menu');
