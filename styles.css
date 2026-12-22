@@ -563,3 +563,8 @@ h1,h2,h3,h4,h5,h6{font-family:var(--heading-font);font-weight:500;letter-spacing
 @media(max-width:600px) {
  .brand-logo { width:38px; height:38px; flex-basis:38px; }
 }
+
+.founder-qualifications {
+ display:block; margin-top:4px; color:#e3d2af;
+ font-family:var(--body-font); font-size:13px; font-weight:500; line-height:1.4;
+}
