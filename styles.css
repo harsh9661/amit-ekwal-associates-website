@@ -679,3 +679,27 @@ h1,h2,h3,h4,h5,h6{font-family:var(--heading-font);font-weight:500;letter-spacing
 
 /* Gold crest from the supplied brand artwork */
 .brand-logo { background:#111; border-radius:5px; object-fit:contain; }
+
+/* Compact, medium-sized service cards */
+.services .service-list {
+ width:100%; max-width:1060px; margin-inline:auto;
+ grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px;
+}
+.services .service-row,.services .service-row:hover {
+ min-height:0; height:auto; padding:22px 24px;
+ gap:12px;
+}
+.services .service-icon { width:48px; height:48px; }
+.services .service-icon svg { width:23px; height:23px; }
+.services .service-no { top:24px; right:65px; font-size:10px; }
+.services .service-arrow { top:18px; right:20px; width:32px; height:32px; font-size:15px; }
+.services .service-copy { padding-top:2px; gap:10px; }
+.services .service-copy strong { font-size:clamp(19px,1.5vw,22px); line-height:1.3; }
+.service-detail-list { gap:6px 14px; }
+.service-detail-list > span { font-size:13px; line-height:1.5; padding-left:11px; }
+.service-detail-list > span::before { width:4px; height:4px; }
+@media(max-width:720px) {
+ .services .service-list { grid-template-columns:1fr; gap:12px; }
+ .services .service-row,.services .service-row:hover { padding:18px 19px; gap:10px; }
+ .service-detail-list { grid-template-columns:1fr; }
+}
