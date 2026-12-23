@@ -1,5 +1,11 @@
 # Amit Ekwal & Associates — Developer handover
 
+## Hosted company portal
+
+The repository also includes `company_portal/`, a Django application with a browser-based news and enquiry admin. See `company_portal/README.md` for setup and hosting steps. This is the recommended deployment when the company wants to manage news without GitHub.
+
+The portal has been tested locally. Public deployment and the company's domain connection still require the hosting account. The existing GitHub Pages site remains static.
+
 ## Project
 
 The site is a static HTML/CSS/JavaScript frontend with an optional Node.js enquiry server and SQLite storage. The source repository is:

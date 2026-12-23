@@ -57,11 +57,11 @@ form.addEventListener('submit', async (event) => {
   submit.disabled = true;
   formStatus.textContent = 'Sending your enquiry?';
   try {
-    const response = await fetch('api/enquiries', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(Object.fromEntries(new FormData(form)))
-    });
+    const fields = new FormData(form);
+    const options = fields.has('csrfmiddlewaretoken')
+      ? { method: 'POST', body: fields }
+      : { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.fromEntries(fields)) };
+    const response = await fetch('api/enquiries', options);
     if (!response.ok) throw new Error('Unable to send');
     formStatus.textContent = 'Thank you. Your enquiry has been received.';
     form.reset();

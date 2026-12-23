@@ -2,3 +2,8 @@ data/
 *.sqlite
 *.sqlite-shm
 *.sqlite-wal
+.venv/
+__pycache__/
+*.pyc
+*.sqlite3
+company_portal/collected_static/
