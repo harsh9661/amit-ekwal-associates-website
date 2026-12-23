@@ -582,3 +582,19 @@ h1,h2,h3,h4,h5,h6{font-family:var(--heading-font);font-weight:500;letter-spacing
 .news-card .text-link { margin-top:10px; }
 
 .career-resource-grid { grid-template-columns:1fr; }
+
+/* Chartered Accountants wordmark detail */
+.brand-descriptor {
+ display:inline-flex; align-items:center; gap:7px;
+ font-family:"DM Sans",Arial,sans-serif;
+ font-size:clamp(10px,.85vw,12px); font-weight:600;
+ letter-spacing:.16em; line-height:1.25; color:#dfbd7c;
+}
+.brand-descriptor::before {
+ content:""; display:block; width:13px; height:1px;
+ background:currentColor; flex:0 0 13px;
+}
+@media(max-width:600px) {
+ .brand-descriptor { font-size:9px; letter-spacing:.12em; gap:5px; }
+ .brand-descriptor::before { width:9px; flex-basis:9px; }
+}
