@@ -598,3 +598,12 @@ h1,h2,h3,h4,h5,h6{font-family:var(--heading-font);font-weight:500;letter-spacing
  .brand-descriptor { font-size:9px; letter-spacing:.12em; gap:5px; }
  .brand-descriptor::before { width:9px; flex-basis:9px; }
 }
+
+.brand-descriptor {
+ font-size:clamp(13px,1.08vw,16px);
+ font-weight:700; letter-spacing:.12em; line-height:1.25;
+ color:#e5c58a;
+}
+@media(max-width:600px) {
+ .brand-descriptor { font-size:11px; letter-spacing:.1em; }
+}
