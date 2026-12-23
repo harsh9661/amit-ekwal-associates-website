@@ -46,6 +46,20 @@ Then visit `http://localhost:8000`.
 
 ## Publishing News & Events
 
+### Local news admin panel
+
+From the project folder run:
+
+~~~powershell
+node news-admin-server.js
+~~~
+
+Open http://127.0.0.1:3001. Use **Add update** to enter a title, date, category, source link and text. **Save draft** stores the draft in that browser. **Publish to website** commits and pushes the entire displayed news list to the repository, then GitHub Pages rebuilds the site.
+
+The panel requires Git and an authenticated GitHub connection on this PC. Keep the terminal running while using it. It runs locally, and is not a hosted admin dashboard. If publishing fails after a local commit, check the repository and push that commit before trying again. The panel requires the local main branch to match origin/main before publishing.
+
+### Editing the file directly
+
 1. Open [news.md on GitHub](https://github.com/harsh9661/amit-ekwal-associates-website/blob/main/news.md).
 2. Click the pencil icon to edit.
 3. Paste each update using the format below, keeping a blank line between the metadata and the article text.
