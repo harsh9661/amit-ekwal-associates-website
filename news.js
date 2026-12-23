@@ -1,4 +1,4 @@
-﻿(async () => {
+(async () => {
   const list = document.querySelector('#news-list');
   if (!list) return;
 
@@ -18,11 +18,13 @@
       return { title, ...metadata, body: lines.join('\n').trim() };
     }).filter(entry => entry.title);
     if (!entries.length) return;
+    window.updateNewsTicker?.(entries);
 
     list.replaceChildren();
-    entries.forEach(entry => {
+    entries.forEach((entry, index) => {
       const card = document.createElement('article');
       card.className = 'news-card';
+      card.id = 'news-item-' + (index + 1);
       const meta = document.createElement('p');
       meta.className = 'news-meta';
       meta.textContent = [entry.category, entry.date].filter(Boolean).join(' · ');

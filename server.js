@@ -6,7 +6,7 @@ const { openStore } = require('./enquiry-store');
 const db = openStore();
 const insert = db.prepare('INSERT INTO enquiries (created_at, name, email, interest, message) VALUES (?, ?, ?, ?, ?)');
 const root = __dirname;
-const pages = new Set(['index.html', 'privacy.html', 'terms.html', 'styles.css', 'script.js', 'news.js', 'news.md']);
+const pages = new Set(['index.html', 'privacy.html', 'terms.html', 'styles.css', 'script.js', 'news.js', 'ticker.js', 'news.md']);
 const types = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.js': 'text/javascript; charset=utf-8', '.md': 'text/plain; charset=utf-8',
