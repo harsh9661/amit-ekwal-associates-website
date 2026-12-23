@@ -676,3 +676,6 @@ h1,h2,h3,h4,h5,h6{font-family:var(--heading-font);font-weight:500;letter-spacing
  .services .service-list { grid-template-columns:1fr; }
  .service-detail-list { grid-template-columns:1fr; gap:7px; }
 }
+
+/* Gold crest from the supplied brand artwork */
+.brand-logo { background:#111; border-radius:5px; object-fit:contain; }

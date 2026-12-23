@@ -9,7 +9,7 @@ class PortalTests(TestCase):
         self.assertContains(response, "csrfmiddlewaretoken")
         self.assertEqual(self.client.get("/styles.css").status_code, 200)
         self.assertEqual(self.client.get("/ticker.js").status_code, 200)
-        self.assertEqual(self.client.get("/assets/amit-ekwal-monogram.webp").status_code, 200)
+        self.assertEqual(self.client.get("/assets/amit-ekwal-gold-mark.webp").status_code, 200)
 
     def test_enquiry_is_saved(self):
         response = self.client.post("/api/enquiries", {
