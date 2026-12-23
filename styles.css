@@ -607,3 +607,6 @@ h1,h2,h3,h4,h5,h6{font-family:var(--heading-font);font-weight:500;letter-spacing
 @media(max-width:600px) {
  .brand-descriptor { font-size:11px; letter-spacing:.1em; }
 }
+
+.about-philosophy { margin:24px 0; padding:16px 0 16px 18px; border-left:2px solid #c6a66b; }
+.about-philosophy p { margin:6px 0 0; color:#29364a; font:600 clamp(17px,2vw,25px)/1.4 var(--heading-font, Arial, sans-serif); }
