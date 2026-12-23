@@ -656,3 +656,23 @@ h1,h2,h3,h4,h5,h6{font-family:var(--heading-font);font-weight:500;letter-spacing
 @media(prefers-reduced-motion:reduce) {
  .reveal,.reveal.is-visible { opacity:1; transform:none; }
 }
+
+/* Service descriptions */
+.services .service-list { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; }
+.services .service-copy { width:100%; }
+.service-detail-list {
+ display:grid; grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:9px 18px; margin-top:2px;
+}
+.service-detail-list > span {
+ position:relative; padding-left:13px; color:#c3cbd8;
+ font:400 13px/1.55 var(--body-font,Arial,sans-serif);
+}
+.service-detail-list > span::before {
+ content:""; position:absolute; left:0; top:.65em;
+ width:5px; height:5px; border-radius:50%; background:#c8a96c;
+}
+@media(max-width:720px) {
+ .services .service-list { grid-template-columns:1fr; }
+ .service-detail-list { grid-template-columns:1fr; gap:7px; }
+}
