@@ -610,3 +610,23 @@ h1,h2,h3,h4,h5,h6{font-family:var(--heading-font);font-weight:500;letter-spacing
 
 .about-philosophy { margin:24px 0; padding:16px 0 16px 18px; border-left:2px solid #c6a66b; }
 .about-philosophy p { margin:6px 0 0; color:#29364a; font:600 clamp(17px,2vw,25px)/1.4 var(--heading-font, Arial, sans-serif); }
+
+/* Office photography */
+.hero-background {
+ left:auto; right:0; top:0; bottom:0; width:62%; height:100%;
+ object-fit:cover; object-position:50% 56%; filter:saturate(.94) brightness(1.04);
+}
+.hero:after {
+ background:linear-gradient(90deg,#0b1224 0%,rgba(11,18,36,.98) 27%,rgba(11,18,36,.78) 43%,rgba(11,18,36,.30) 64%,rgba(11,18,36,.08) 100%),
+ linear-gradient(0deg,rgba(11,18,36,.38),transparent 42%);
+}
+.gallery-feature img { object-position:57% 42%; filter:none; }
+@media(max-width:900px) {
+ .hero-background { width:76%; object-position:47% 56%; }
+ .hero:after { background:linear-gradient(90deg,#0b1224 0%,rgba(11,18,36,.94) 28%,rgba(11,18,36,.65) 57%,rgba(11,18,36,.18) 100%),linear-gradient(0deg,rgba(11,18,36,.42),transparent 50%); }
+}
+@media(max-width:600px) {
+ .hero-background { width:100%; object-position:42% 56%; }
+ .hero:after { background:linear-gradient(90deg,rgba(11,18,36,.90),rgba(11,18,36,.58)),linear-gradient(0deg,rgba(11,18,36,.64),transparent 65%); }
+ .gallery-feature img { object-position:57% 42%; }
+}
